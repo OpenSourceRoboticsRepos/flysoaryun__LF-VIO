@@ -4,23 +4,23 @@ year: 2022
 repo: flysoaryun__LF-VIO
 url: https://github.com/flysoaryun/LF-VIO
 commit: 1add21e
-paper: LF-VIO: A Visual-Inertial-Odometry Framework for Large Field-of-View Cameras with Negative Plane
+paper: "LF-VIO: A Visual-Inertial-Odometry Framework for Large Field-of-View Cameras with Negative Plane"
 languages: C++
 ros: ROS 1 Kinetic
 upstream_docker: Dockerfile works
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.bash, docker/demo/lfvio_headless.launch, docker/demo/eval_ate.py, docker/fetch_data.sh
 base_image: osrr/flysoaryun__lf-vio:upstream (built from upstream docker/Dockerfile, FROM ros:kinetic-perception)
-gpu_required: no
+gpu_required: "no"
 data: downloaded PALVIO ID06 rosbag (Google Drive, 1.9 GB)
 demo: replay PALVIO ID06 (up-looking panoramic annular camera + IMU, 35 s drone flight) through feature_tracker + vins_estimator 3 times, ATE vs. Vicon ground truth
 run_command: docker build -f docker/Dockerfile -t osrr/flysoaryun__lf-vio:upstream . && docker build -f docker/Dockerfile.demo -t osrr/flysoaryun__lf-vio:demo . && docker/fetch_data.sh /path/palvio && docker run --rm --name osrr_lfvio -e ROS_MASTER_PORT=11350 -v /path/palvio:/data:ro osrr/flysoaryun__lf-vio:demo
 result: success
-result_detail: PALVIO ID06: 3/3 runs, 532 poses each, SE(3)-aligned ATE RMSE 0.093 / 0.077 / 0.083 m over a 33 m path (paper Table II: 0.093 m); needs feature_tracker freq 0 instead of the shipped 10
-fixes: output_path in mindvision.yaml points to the authors' home dir (overridden at runtime); freq: 10 -> 0 at runtime (with 10 the estimator diverged in about 13 of 18 runs); headless launch without RViz; own ATE evaluation script (none upstream)
+result_detail: "PALVIO ID06: 3/3 runs, 532 poses each, SE(3)-aligned ATE RMSE 0.093 / 0.077 / 0.083 m over a 33 m path (paper Table II: 0.093 m); needs feature_tracker freq 0 instead of the shipped 10"
+fixes: "output_path in mindvision.yaml points to the authors' home dir (overridden at runtime); freq: 10 -> 0 at runtime (with 10 the estimator diverged in about 13 of 18 runs); headless launch without RViz; own ATE evaluation script (none upstream)"
 image_size: 3.0 GB
 build_minutes: 4
 work_minutes: 100
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
